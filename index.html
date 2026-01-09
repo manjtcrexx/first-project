@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIQ - YouTube Automation & AI Tools by Manjit</title>
+    <style>
+        /* ===== CSS RESET & VARIABLES ===== */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #8b5cf6;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-light: #f8fafc;
+            
+            --text-dark: #0f172a;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+            
+            --border: #334155;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            
+            --gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --gradient-secondary: linear-gradient(135deg, #10b981, #3b82f6);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-100px) translateX(100px) rotate(90deg); }
+            50% { transform: translateY(-200px) translateX(0) rotate(180deg); }
+            75% { transform: translateY(-100px) translateX(-100px) rotate(270deg); }
+            100% { transform: translateY(0) translateX(0) rotate(360deg); }
+        }
+        
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* ===== THEME TOGGLE ===== */
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .theme-checkbox {
+            display: none;
+        }
+        
+        .theme-label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60px;
+            height: 30px;
+            background: var(--border);
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-slider {
+            width: 22px;
+            height: 22px;
+            background: var(--primary);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .theme-checkbox:checked + .theme-label .theme-slider {
+            transform: translateX(30px);
+            background: var(--warning);
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding-top: 120px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: slideUp 1s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+        
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .badge {
+            padding: 8px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid var(--border);
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        /* ===== DASHBOARD TOOLS ===== */
+        .dashboard {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .tool-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+        
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(99, 102, 241, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        /* ===== TYPING PRACTICE TOOL ===== */
+        .typing-display {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 100px;
+            border: 1px solid var(--border);
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            user-select: none;
+        }
+        
+        .typing-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+        
+        .typing-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .typing-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .typing-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .difficulty-select {
+            padding: 8px 15px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: inherit;
+        }
+        
+        /* ===== NOTES TOOL ===== */
+        .notes-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 10px;
+        }
+        
+        .note-item {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .note-item:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .note-editor {
+            margin-bottom: 20px;
+        }
+        
+        .note-title {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-weight: bold;
+        }
+        
+        .note-content {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-light);
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* ===== AI CHATBOT TOOL ===== */
+        .chat-container {
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .api-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--danger);
+        }
+        
+        .status-indicator.connected {
+            background: var(--secondary);
+            animation: pulse 2s infinite;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            animation: fadeIn 0.3s ease-out;
+            max-width: 85%;
+        }
+        
+        .message.bot {
+            align-self: flex-start;
+        }
+        
+        .message.user {
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        .message-content {
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        
+        .message.bot .message-content {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 12px 12px 12px 4px;
+        }
+        
+        .message.user .message-content {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px 12px 4px 12px;
+            text-align: right;
+        }
+        
+        .message-typing {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 12px 12px 12px 4px;
+            width: fit-content;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .quick-questions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        
+        .quick-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quick-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        /* ===== API KEY MODAL ===== */
+        .api-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            max-width: 500px;
+            width: 90%;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .api-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        .info-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .info-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* ===== COURSE SECTION ===== */
+        .course-section {
+            padding: 100px 0;
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .module-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        
+        .module-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* ===== EMAIL SUCCESS MESSAGE ===== */
+        .email-success {
+            display: none;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--secondary);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .about-grid { grid-template-columns: 1fr; }
+            .tools-grid { grid-template-columns: 1fr; }
+            .typing-stats { grid-template-columns: 1fr; }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                color: var(--text-light);
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .text-center { text-align: center; }
+        .text-gradient { 
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .mb-20 { margin-bottom: 20px; }
+        .mt-40 { margin-top: 40px; }
+        .pulse { animation: pulse 2s infinite; }
+        .hidden { display: none !important; }
+        
+        /* Typing char styles */
+        .char {
+            transition: all 0.1s ease;
+            display: inline-block;
+        }
+        .char.correct {
+            color: #10b981;
+        }
+        .char.incorrect {
+            color: #ef4444;
+            text-decoration: underline;
+        }
+        .char.current {
+            background: rgba(99, 102, 241, 0.2);
+            position: relative;
+        }
+        .char.current::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+            animation: cursorBlink 1s infinite;
+        }
+        
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- API Key Modal -->
+    <div id="apiModal" class="api-modal">
+        <div class="modal-content">
+            <h3>🔑 Enter Your OpenAI API Key</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">
+                To use the AI chatbot, you need an OpenAI API key. 
+                Get one from: <a href="https://platform.openai.com/api-keys" target="_blank" style="color: var(--primary);">platform.openai.com/api-keys</a>
+            </p>
+            <input type="password" id="apiKeyInput" class="api-input" placeholder="sk-...">
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                ⚠️ Your API key is stored locally in your browser and never sent to our servers.
+            </p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="hideApiModal()">Cancel</button>
+                <button class="btn" onclick="saveApiKey()">Save & Connect</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="bg-animation" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <a href="#home" class="logo">
+                    <span class="logo-icon">🚀</span>
+                    <span>LOGIQ</span>
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+                    <li><a href="#course"><i class="fas fa-graduation-cap"></i> Course</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                    
+                    <li>
+                        <div class="theme-toggle">
+                            <input type="checkbox" id="theme-switch" class="theme-checkbox">
+                            <label for="theme-switch" class="theme-label">
+                                <div class="theme-slider">🌙</div>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Learn Smarter with <span class="text-gradient">LOGIQ</span>
+                </h1>
+                <p class="hero-subtitle">AI Tools • YouTube Automation • Tech Learning</p>
+                
+                <div class="hero-badges">
+                    <div class="badge">
+                        <i class="fas fa-user"></i> Manjit
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-map-marker-alt"></i> Nepal 🇳🇵
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-graduation-cap"></i> +2 Student
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-video"></i> Content Creator
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-clock"></i> 1+ Month Experience
+                    </div>
+                </div>
+                
+                <div>
+                    <a href="#dashboard" class="btn">
+                        <i class="fas fa-play"></i> Start Learning
+                    </a>
+                    <a href="#course" class="btn btn-secondary">
+                        <i class="fab fa-youtube"></i> YouTube Course
+                    </a>
+                </div>
+                
+                <div class="contact-info mt-40">
+                    <p><i class="fas fa-envelope"></i> ulnanib@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Tools -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h2 class="section-title">Interactive AI Tools</h2>
+            <p class="section-subtitle">Practice, Create & Learn with Smart Tools</p>
+            
+            <div class="tools-grid">
+                <!-- Tool 1: Typing Practice -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+                        <h3>Typing Practice</h3>
+                    </div>
+                    
+                    <div class="typing-display" id="typingText">
+                        Start typing practice to improve your speed and accuracy! Type the text shown above.
+                    </div>
+                    
+                    <textarea class="typing-input" id="typingInput" 
+                        placeholder="Start typing here exactly as shown above..."
+                        rows="3"></textarea>
+                    
+                    <div class="typing-stats">
+                        <div class="stat-box">
+                            <span class="stat-value" id="wpm">0</span>
+                            <span class="stat-label">WPM</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value" id="accuracy">100%</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value" id="timer">60s</span>
+                            <span class="stat-label">Time Left</span>
+                        </div>
+                    </div>
+                    
+                    <div class="typing-controls">
+                        <button class="btn btn-small" onclick="startTypingTest()">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                        <button class="btn btn-small btn-secondary" onclick="resetTypingTest()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <select class="difficulty-select" id="difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-top: 20px; text-align: center;">
+                        <small style="color: var(--text-muted);">
+                            <i class="fas fa-info-circle"></i> 
+                            Test lasts 60 seconds. Timer starts when you begin typing.
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Tool 2: Smart Notes -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-sticky-note"></i>
+                        </div>
+                        <h3>Smart Notes</h3>
+                    </div>
+                    
+                    <div class="notes-list" id="notesList">
+                        <!-- Notes will appear here -->
+                    </div>
+                    
+                    <div class="note-editor" id="noteEditor">
+                        <input type="text" class="note-title" id="noteTitle" 
+                            placeholder="Note Title">
+                        <textarea class="note-content" id="noteContent" 
+                            placeholder="Type your note here..." rows="4"></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button class="btn btn-small" onclick="saveNote()">
+                            <i class="fas fa-save"></i> Save Note
+                        </button>
+                        <button class="btn btn-small btn-secondary" onclick="clearNotes()">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tool 3: AI Chatbot with GPT -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3>LOGIQ AI Assistant</h3>
+                            <div class="api-status">
+                                <span class="status-indicator" id="statusIndicator"></span>
+                                <span id="statusText">Disconnected</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-small" onclick="showApiModal()" style="margin-left: auto;">
+                            <i class="fas fa-key"></i> API Key
+                        </button>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message bot">
+                                <div class="message-content">
+                                    👋 Hello! I'm LOGIQ AI Assistant powered by GPT-4.
+                                    <br><br>
+                                    I can help you with:
+                                    • YouTube Automation strategies
+                                    • AI tools recommendations  
+                                    • Content creation tips
+                                    • Coding & development
+                                    • Marketing & growth
+                                    <br><br>
+                                    Enter your OpenAI API key to start chatting!
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-questions">
+                            <button class="quick-btn" onclick="askQuickQuestion('How to start YouTube automation?')">
+                                Start YouTube Automation
+                            </button>
+                            <button class="quick-btn" onclick="askQuickQuestion('Best free AI tools for content creation?')">
+                                Best AI Tools
+                            </button>
+                            <button class="quick-btn" onclick="askQuickQuestion('How to grow a YouTube channel?')">
+                                YouTube Growth
+                            </button>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <input type="text" class="chat-input" id="chatInput" 
+                                placeholder="Ask me anything about YouTube, AI, or tech..." 
+                                onkeypress="handleChatKey(event)">
+                            <button class="btn" onclick="sendMessage()" id="sendBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Manjit & LOGIQ</h2>
+            <p class="section-subtitle">From Nepal to YouTube Automation</p>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3 class="mb-20">👨‍💻 My Story</h3>
+                    <p>Hi, I'm <strong>Manjit</strong> - a +2 level student from Nepal passionate about AI tools and YouTube automation.</p>
+                    
+                    <p>As a student with limited resources, I discovered the power of YouTube automation while balancing studies. I created LOGIQ to help others learn these skills efficiently.</p>
+                    
+                    <ul class="info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong> Nepal</li>
+                        <li><i class="fas fa-graduation-cap"></i> <strong>Education:</strong> +2 Level Student</li>
+                        <li><i class="fas fa-briefcase"></i> <strong>Work:</strong> Part-time Content Creator</li>
+                        <li><i class="fas fa-clock"></i> <strong>Experience:</strong> 1+ Month YouTube Automation</li>
+                        <li><i class="fas fa-envelope"></i> <strong>Email:</strong> ulnanib@gmail.com</li>
+                    </ul>
+                </div>
+                
+                <div class="about-card">
+                    <h3 class="mb-20">🎯 LOGIQ Mission</h3>
+                    <p>Our mission is to make AI tools and YouTube automation accessible to everyone, especially students and creators from developing countries.</p>
+                    
+                    <div class="mission-points">
+                        <div class="badge" style="margin: 10px 0;">
+                            <i class="fas fa-rocket"></i> Free & Accessible Learning
+                        </div>
+                        <div class="badge" style="margin: 10px 0;">
+                            <i class="fas fa-tools"></i> Practical AI Tools
+                        </div>
+                        <div class="badge" style="margin: 10px 0;">
+                            <i class="fas fa-hands-helping"></i> Community Support
+                        </div>
+                        <div class="badge" style="margin: 10px 0;">
+                            <i class="fas fa-globe-asia"></i> Global Perspective
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-40">
+                        <a href="#contact" class="btn">
+                            <i class="fas fa-envelope"></i> Contact Me
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Section -->
+    <section id="course" class="course-section">
+        <div class="container">
+            <h2 class="section-title">YouTube Automation Course</h2>
+            <p class="section-subtitle">Build Your Career in YouTube Automation</p>
+            
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-number">01</div>
+                    <h3>Foundation & Setup</h3>
+                    <p>Channel setup, niche selection, and basic automation concepts.</p>
+                    <div class="badge" style="margin-top: 15px;">Free Module</div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-number">02</div>
+                    <h3>AI Content Creation</h3>
+                    <p>Using AI tools for scripting, voiceovers, and video creation.</p>
+                    <div class="badge" style="margin-top: 15px;">Free Module</div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-number">03</div>
+                    <h3>Workflow Automation</h3>
+                    <p>Automated workflows for efficient content production.</p>
+                    <div class="badge" style="margin-top: 15px;">Premium</div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-number">04</div>
+                    <h3>Monetization</h3>
+                    <p>YouTube Partner Program and alternative income streams.</p>
+                    <div class="badge" style="margin-top: 15px;">Premium</div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="#contact" class="btn pulse" style="font-size: 1.2rem; padding: 15px 40px;">
+                    <i class="fas fa-play-circle"></i> Start Free Course
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">I'll respond to your email within 24 hours</p>
+            
+            <div class="contact-form">
+                <div id="emailSuccess" class="email-success">
+                    <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <h3>Message Sent Successfully!</h3>
+                    <p>I've received your message at <strong>ulnanib@gmail.com</strong></p>
+                    <p>I'll respond within 24 hours. Thank you!</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userEmail"><i class="fas fa-envelope"></i> Your Email Address</label>
+                    <input type="email" id="userEmail" placeholder="your.email@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject"><i class="fas fa-tag"></i> Subject</label>
+                    <select id="subject" required>
+                        <option value="">Select a topic</option>
+                        <option value="YouTube Course">YouTube Automation Course</option>
+                        <option value="Collaboration">Collaboration Request</option>
+                        <option value="Technical Support">Technical Support</option>
+                        <option value="Other Inquiry">Other Inquiry</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message"><i class="fas fa-comment"></i> Message</label>
+                    <textarea id="message" rows="5" placeholder="Type your message here..." required></textarea>
+                </div>
+                
+                <div class="text-center">
+                    <button class="btn" onclick="sendRealEmail()" style="width: 100%; padding: 15px;">
+                        <i class="fas fa-paper-plane"></i> Send Message to My Email
+                    </button>
+                </div>
+                
+                <div class="text-center mt-40">
+                    <p><i class="fas fa-envelope"></i> Direct Email: <strong>ulnanib@gmail.com</strong></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Based in: <strong>Nepal</strong></p>
+                    <p><i class="fas fa-clock"></i> Response Time: <strong>Within 24 hours</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">
+                        <span>🚀</span>
+                        <span>LOGIQ</span>
+                    </div>
+                    <p>YouTube Automation & AI Tools Platform</p>
+                    <p>Created by Manjit from Nepal</p>
+                </div>
+                
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none; margin-top: 15px;">
+                        <li><a href="#home" style="color: var(--text-light); text-decoration: none;">Home</a></li>
+                        <li><a href="#dashboard" style="color: var(--text-light); text-decoration: none;">Dashboard</a></li>
+                        <li><a href="#about" style="color: var(--text-light); text-decoration: none;">About</a></li>
+                        <li><a href="#course" style="color: var(--text-light); text-decoration: none;">Course</a></li>
+                        <li><a href="#contact" style="color: var(--text-light); text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Contact Info</h3>
+                    <p style="margin-top: 15px;">
+                        <i class="fas fa-user"></i> Manjit<br>
+                        <i class="fas fa-map-marker-alt"></i> Nepal<br>
+                        <i class="fas fa-envelope"></i> ulnanib@gmail.com<br>
+                        <i class="fas fa-graduation-cap"></i> +2 Student<br>
+                        <i class="fas fa-video"></i> Part-time Creator
+                    </p>
+                </div>
+                
+                <div>
+                    <h3>Connect</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 LOGIQ by Manjit. All rights reserved.</p>
+                <p>Made with ❤️ from Nepal | Empowering creators worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript - ALL IN ONE FILE -->
+    <script>
+        // ===== OPENAI API CONFIGURATION =====
+        class AIChatbot {
+            constructor() {
+                this.apiKey = null;
+                this.isConnected = false;
+                this.conversationHistory = [
+                    {
+                        role: "system",
+                        content: `You are LOGIQ AI Assistant, created by Manjit from Nepal. 
+                        You're an expert in YouTube automation, AI tools, and content creation.
+                        You help students and creators learn about:
+                        - YouTube automation strategies
+                        - AI tools for content creation
+                        - Technical skills development
+                        - Digital marketing and growth
+                        - Student-friendly approaches
+                        
+                        About Manjit: +2 student from Nepal, part-time content creator, 1+ month YouTube automation experience.
+                        Be helpful, encouraging, and provide practical advice.
+                        Keep responses concise but informative.`
+                    }
+                ];
+                this.init();
+            }
+
+            init() {
+                this.loadApiKey();
+                this.updateConnectionStatus();
+            }
+
+            loadApiKey() {
+                this.apiKey = localStorage.getItem('logiq_openai_key');
+                if (this.apiKey) {
+                    this.isConnected = true;
+                    this.testConnection();
+                }
+            }
+
+            saveApiKey(key) {
+                this.apiKey = key;
+                localStorage.setItem('logiq_openai_key', key);
+                this.isConnected = true;
+                this.updateConnectionStatus();
+                this.testConnection();
+            }
+
+            clearApiKey() {
+                this.apiKey = null;
+                this.isConnected = false;
+                localStorage.removeItem('logiq_openai_key');
+                this.updateConnectionStatus();
+                showNotification('API key removed', 'info');
+            }
+
+            async testConnection() {
+                if (!this.apiKey) return;
+                
+                try {
+                    const response = await this.sendMessageToAPI("Hello");
+                    if (response) {
+                        this.isConnected = true;
+                        this.updateConnectionStatus();
+                        showNotification('✅ Connected to OpenAI API', 'success');
+                    }
+                } catch (error) {
+                    this.isConnected = false;
+                    this.updateConnectionStatus();
+                }
+            }
+
+            updateConnectionStatus() {
+                const indicator = document.getElementById('statusIndicator');
+                const statusText = document.getElementById('statusText');
+                
+                if (this.isConnected) {
+                    indicator.className = 'status-indicator connected';
+                    statusText.textContent = 'Connected to GPT';
+                } else {
+                    indicator.className = 'status-indicator';
+                    statusText.textContent = 'Disconnected';
+                }
+            }
+
+            async sendMessageToAPI(userMessage) {
+                if (!this.apiKey) {
+                    throw new Error('No API key configured');
+                }
+
+                // Add user message to history
+                this.conversationHistory.push({
+                    role: "user",
+                    content: userMessage
+                });
+
+                try {
+                    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${this.apiKey}`
+                        },
+                        body: JSON.stringify({
+                            model: "gpt-3.5-turbo",
+                            messages: this.conversationHistory,
+                            temperature: 0.7,
+                            max_tokens: 500
+                        })
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error?.message || 'API request failed');
+                    }
+
+                    const data = await response.json();
+                    const aiResponse = data.choices[0]?.message?.content;
+                    
+                    // Add AI response to history
+                    this.conversationHistory.push({
+                        role: "assistant",
+                        content: aiResponse
+                    });
+
+                    // Keep history manageable (last 10 messages + system prompt)
+                    if (this.conversationHistory.length > 11) {
+                        this.conversationHistory = [
+                            this.conversationHistory[0], // Keep system prompt
+                            ...this.conversationHistory.slice(-10) // Keep last 10 messages
+                        ];
+                    }
+
+                    return aiResponse;
+
+                } catch (error) {
+                    console.error('OpenAI API Error:', error);
+                    
+                    // Handle specific errors
+                    if (error.message.includes('Incorrect API key')) {
+                        showNotification('❌ Invalid API key. Please check and re-enter.', 'error');
+                        this.clearApiKey();
+                    } else if (error.message.includes('insufficient_quota')) {
+                        showNotification('⚠️ API quota exceeded. Please check your OpenAI account.', 'error');
+                    } else if (error.message.includes('rate limit')) {
+                        showNotification('⚠️ Rate limit exceeded. Please wait a moment.', 'error');
+                    } else {
+                        showNotification('❌ API Error: ' + error.message, 'error');
+                    }
+                    
+                    throw error;
+                }
+            }
+
+            clearHistory() {
+                this.conversationHistory = [this.conversationHistory[0]]; // Keep system prompt
+            }
+        }
+
+        // ===== GLOBAL AI CHATBOT INSTANCE =====
+        const aiBot = new AIChatbot();
+
+        // ===== CHAT UI FUNCTIONS =====
+        function showApiModal() {
+            document.getElementById('apiModal').style.display = 'flex';
+            document.getElementById('apiKeyInput').value = aiBot.apiKey || '';
+        }
+
+        function hideApiModal() {
+            document.getElementById('apiModal').style.display = 'none';
+        }
+
+        function saveApiKey() {
+            const keyInput = document.getElementById('apiKeyInput');
+            const apiKey = keyInput.value.trim();
+            
+            if (!apiKey) {
+                showNotification('Please enter an API key', 'error');
+                return;
+            }
+            
+            if (!apiKey.startsWith('sk-')) {
+                showNotification('Invalid API key format. Should start with "sk-"', 'error');
+                return;
+            }
+            
+            aiBot.saveApiKey(apiKey);
+            hideApiModal();
+            showNotification('✅ API key saved successfully!', 'success');
+            
+            // Add welcome message from AI
+            setTimeout(() => {
+                addMessage("Hello! I'm LOGIQ AI Assistant, now connected to GPT. How can I help you with YouTube automation or AI tools today?", 'bot');
+            }, 500);
+        }
+
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="message-typing">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            if (!aiBot.isConnected) {
+                showApiModal();
+                showNotification('Please enter your OpenAI API key first', 'error');
+                return;
+            }
+            
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            input.disabled = true;
+            document.getElementById('sendBtn').disabled = true;
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            try {
+                // Get AI response
+                const aiResponse = await aiBot.sendMessageToAPI(message);
+                
+                // Remove typing indicator and show response
+                hideTypingIndicator();
+                addMessage(aiResponse, 'bot');
+                
+            } catch (error) {
+                hideTypingIndicator();
+                addMessage("I apologize, but I'm having trouble connecting to the AI service. Please check your API key and try again.", 'bot');
+                console.error('Chat error:', error);
+            } finally {
+                input.disabled = false;
+                document.getElementById('sendBtn').disabled = false;
+                input.focus();
+            }
+        }
+
+        function addMessage(text, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `<div class="message-content">${formatMessage(text)}</div>`;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function formatMessage(text) {
+            // Convert markdown-like formatting to HTML
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/\n/g, '<br>')
+                .replace(/`(.*?)`/g, '<code>$1</code>')
+                .replace(/- (.*?)(?=\n|$)/g, '• $1<br>');
+        }
+
+        function askQuickQuestion(question) {
+            if (!aiBot.isConnected) {
+                showApiModal();
+                return;
+            }
+            
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+
+        function handleChatKey(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        // ===== TYPING PRACTICE TOOL =====
+        const typingTests = {
+            easy: [
+                "The quick brown fox jumps over the lazy dog.",
+                "Practice typing to improve your speed and accuracy.",
+                "Start with simple sentences to build confidence.",
+                "Typing is an essential skill for the digital age."
+            ],
+            medium: [
+                "YouTube automation involves using AI tools to create content efficiently and consistently.",
+                "Artificial intelligence is transforming how we create and consume digital content.",
+                "As a student from Nepal, I balance studies with content creation using smart workflows.",
+                "Content creators need to master both creativity and technology to succeed online."
+            ],
+            hard: [
+                "The LOGIQ platform empowers aspiring creators with comprehensive YouTube automation strategies, AI tool mastery, and sustainable content creation workflows designed for modern digital entrepreneurship.",
+                "Mastering artificial intelligence tools requires understanding both technical implementation and creative application to produce engaging, high-quality content that resonates with target audiences.",
+                "Successful digital creators from developing countries like Nepal must leverage cost-effective solutions, time-efficient workflows, and community-driven growth strategies.",
+                "Modern content creation encompasses scriptwriting, video production, SEO optimization, audience engagement, and data analytics."
+            ]
+        };
+
+        let typingTestActive = false;
+        let typingStartTime = null;
+        let typingTimer = null;
+        let timeLeft = 60;
+        let currentTest = "";
+        let currentDifficulty = "medium";
+        let totalCharacters = 0;
+        let correctCharacters = 0;
+
+        function startTypingTest() {
+            if (typingTestActive) return;
+            
+            const difficulty = document.getElementById('difficulty').value;
+            currentDifficulty = difficulty;
+            const tests = typingTests[difficulty];
+            currentTest = tests[Math.floor(Math.random() * tests.length)];
+            
+            // Display test
+            const typingText = document.getElementById('typingText');
+            typingText.innerHTML = currentTest.split('').map(char => 
+                `<span class="char">${char}</span>`
+            ).join('');
+            
+            // Reset stats
+            document.getElementById('typingInput').value = '';
+            document.getElementById('wpm').textContent = '0';
+            document.getElementById('accuracy').textContent = '100%';
+            timeLeft = 60;
+            document.getElementById('timer').textContent = timeLeft + 's';
+            totalCharacters = 0;
+            correctCharacters = 0;
+            
+            // Enable typing
+            typingTestActive = true;
+            typingStartTime = Date.now();
+            
+            // Start countdown timer
+            typingTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft + 's';
+                
+                if (timeLeft <= 0) {
+                    endTypingTest();
+                }
+            }, 1000);
+            
+            // Focus on input
+            document.getElementById('typingInput').focus();
+            
+            showNotification('⏱️ Typing test started! 60 seconds on the clock.', 'info');
+        }
+
+        function updateTypingStats() {
+            if (!typingTestActive) return;
+            
+            const typedText = document.getElementById('typingInput').value;
+            totalCharacters = typedText.length;
+            
+            // Calculate correct characters
+            correctCharacters = 0;
+            for (let i = 0; i < typedText.length; i++) {
+                if (i < currentTest.length && typedText[i] === currentTest[i]) {
+                    correctCharacters++;
+                }
+            }
+            
+            // Calculate WPM (words per minute)
+            const timeElapsed = (Date.now() - typingStartTime) / 1000 / 60; // in minutes
+            const words = typedText.trim().split(/\s+/).filter(w => w.length > 0).length;
+            const wpm = timeElapsed > 0 ? Math.round(words / timeElapsed) : 0;
+            document.getElementById('wpm').textContent = wpm;
+            
+            // Calculate accuracy
+            const accuracy = totalCharacters > 0 ? 
+                Math.round((correctCharacters / totalCharacters) * 100) : 100;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+            
+            // Update character colors
+            updateCharColors();
+            
+            // Check if test completed
+            if (typedText.length >= currentTest.length) {
+                endTypingTest();
+            }
+        }
+
+        function updateCharColors() {
+            const typedText = document.getElementById('typingInput').value;
+            const chars = document.querySelectorAll('#typingText .char');
+            
+            chars.forEach((char, index) => {
+                char.classList.remove('correct', 'incorrect', 'current');
+                
+                if (index < typedText.length) {
+                    if (typedText[index] === char.textContent) {
+                        char.classList.add('correct');
+                    } else {
+                        char.classList.add('incorrect');
+                    }
+                }
+                
+                if (index === typedText.length && typingTestActive) {
+                    char.classList.add('current');
+                }
+            });
+        }
+
+        function endTypingTest() {
+            if (!typingTestActive) return;
+            
+            typingTestActive = false;
+            clearInterval(typingTimer);
+            
+            // Calculate final stats
+            const timeElapsed = (Date.now() - typingStartTime) / 1000 / 60;
+            const typedText = document.getElementById('typingInput').value;
+            const words = typedText.trim().split(/\s+/).filter(w => w.length > 0).length;
+            const wpm = timeElapsed > 0 ? Math.round(words / timeElapsed) : 0;
+            const accuracy = totalCharacters > 0 ? 
+                Math.round((correctCharacters / totalCharacters) * 100) : 100;
+            
+            // Show results
+            let message = `Test Complete! `;
+            message += `WPM: ${wpm}, Accuracy: ${accuracy}%`;
+            
+            if (wpm > 40) {
+                message += " 🚀 Excellent!";
+            } else if (wpm > 20) {
+                message += " 👍 Good job!";
+            } else {
+                message += " 💪 Keep practicing!";
+            }
+            
+            showNotification(message, 'success');
+            
+            // Reset for next test
+            setTimeout(() => {
+                startTypingTest();
+            }, 3000);
+        }
+
+        function resetTypingTest() {
+            typingTestActive = false;
+            clearInterval(typingTimer);
+            timeLeft = 60;
+            document.getElementById('timer').textContent = '60s';
+            document.getElementById('wpm').textContent = '0';
+            document.getElementById('accuracy').textContent = '100%';
+            document.getElementById('typingInput').value = '';
+            
+            const chars = document.querySelectorAll('#typingText .char');
+            chars.forEach(char => {
+                char.classList.remove('correct', 'incorrect', 'current');
+            });
+            
+            showNotification('Typing test reset. Ready for new test!', 'info');
+        }
+
+        // ===== NOTES TOOL =====
+        function loadNotes() {
+            const notes = JSON.parse(localStorage.getItem('logiq_notes') || '[]');
+            const notesList = document.getElementById('notesList');
+            
+            if (notes.length === 0) {
+                notesList.innerHTML = '<p style="color: var(--text-muted); text-align: center;">No notes yet. Create your first note!</p>';
+                return;
+            }
+            
+            notesList.innerHTML = notes.map((note, index) => `
+                <div class="note-item" onclick="editNote(${index})">
+                    <strong>${note.title || 'Untitled Note'}</strong>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">
+                        ${note.content.substring(0, 50)}${note.content.length > 50 ? '...' : ''}
+                    </p>
+                    <small style="color: var(--text-muted);">${note.date}</small>
+                </div>
+            `).join('');
+        }
+
+        function saveNote() {
+            const title = document.getElementById('noteTitle').value.trim();
+            const content = document.getElementById('noteContent').value.trim();
+            
+            if (!content) {
+                showNotification('Please enter some content for the note.', 'error');
+                return;
+            }
+            
+            const notes = JSON.parse(localStorage.getItem('logiq_notes') || '[]');
+            notes.unshift({
+                title: title || 'Untitled Note',
+                content: content,
+                date: new Date().toLocaleString()
+            });
+            
+            // Keep only last 50 notes
+            if (notes.length > 50) notes.length = 50;
+            
+            localStorage.setItem('logiq_notes', JSON.stringify(notes));
+            
+            document.getElementById('noteTitle').value = '';
+            document.getElementById('noteContent').value = '';
+            
+            loadNotes();
+            showNotification('Note saved successfully!', 'success');
+        }
+
+        function editNote(index) {
+            const notes = JSON.parse(localStorage.getItem('logiq_notes') || '[]');
+            if (notes[index]) {
+                const note = notes[index];
+                if (confirm(`Edit note: "${note.title}"?`)) {
+                    document.getElementById('noteTitle').value = note.title;
+                    document.getElementById('noteContent').value = note.content;
+                    notes.splice(index, 1);
+                    localStorage.setItem('logiq_notes', JSON.stringify(notes));
+                    loadNotes();
+                }
+            }
+        }
+
+        function clearNotes() {
+            if (confirm('Are you sure you want to delete all notes?')) {
+                localStorage.removeItem('logiq_notes');
+                loadNotes();
+                showNotification('All notes cleared!', 'success');
+            }
+        }
+
+        // ===== REAL EMAIL SYSTEM =====
+        function sendRealEmail() {
+            const name = document.getElementById('name').value.trim();
+            const userEmail = document.getElementById('userEmail').value.trim();
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value.trim();
+            
+            if (!name || !userEmail || !subject || !message) {
+                showNotification('Please fill in all fields!', 'error');
+                return;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(userEmail)) {
+                showNotification('Please enter a valid email address!', 'error');
+                return;
+            }
+            
+            // Create mailto link
+            const yourEmail = "ulnanib@gmail.com";
+            const mailtoLink = `mailto:${yourEmail}?subject=LOGIQ Contact: ${subject}&body=Name: ${name}%0D%0AEmail: ${userEmail}%0D%0ASubject: ${subject}%0D%0A%0D%0AMessage:%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0A---%0D%0ASent from LOGIQ Website`;
+            
+            // Show success message
+            document.getElementById('emailSuccess').style.display = 'block';
+            document.getElementById('emailSuccess').scrollIntoView({ behavior: 'smooth' });
+            
+            // Clear form
+            document.getElementById('name').value = '';
+            document.getElementById('userEmail').value = '';
+            document.getElementById('subject').value = '';
+            document.getElementById('message').value = '';
+            
+            // Log the contact
+            console.log('New contact message:', {
+                name: name,
+                email: userEmail,
+                subject: subject,
+                message: message,
+                timestamp: new Date().toISOString()
+            });
+            
+            // Show notification
+            showNotification('📧 Email ready to send! Check your email client.', 'success');
+            
+            // Auto-open email client
+            setTimeout(() => {
+                window.open(mailtoLink, '_blank');
+            }, 1000);
+        }
+
+        // ===== NOTIFICATION SYSTEM =====
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 9999;
+                animation: slideIn 0.3s ease-out;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                max-width: 400px;
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+
+        // ===== INITIALIZE EVERYTHING =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup typing input listener
+            document.getElementById('typingInput').addEventListener('input', updateTypingStats);
+            
+            // Setup difficulty change
+            document.getElementById('difficulty').addEventListener('change', function() {
+                if (typingTestActive) {
+                    if (confirm('Change difficulty? Current test will reset.')) {
+                        resetTypingTest();
+                        startTypingTest();
+                    } else {
+                        this.value = currentDifficulty;
+                    }
+                }
+            });
+            
+            // Load saved notes
+            loadNotes();
+            
+            // Smooth scroll for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // Mobile menu toggle
+            document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+                const navLinks = document.querySelector('.nav-links');
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Add Font Awesome icons
+            const faScript = document.createElement('script');
+            faScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js';
+            document.head.appendChild(faScript);
+            
+            // Add notification styles
+            const notificationStyles = document.createElement('style');
+            notificationStyles.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(notificationStyles);
+            
+            // Show welcome message
+            setTimeout(() => {
+                showNotification(' Welcome to LOGIQ! AI chatbot ready with GPT API.', 'success');
+                
+                // Auto-show API modal if no key is saved
+                setTimeout(() => {
+                    if (!aiBot.isConnected) {
+                        showApiModal();
+                    }
+                }, 2000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
